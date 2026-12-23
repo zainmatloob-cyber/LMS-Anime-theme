@@ -662,6 +662,18 @@ html.lms-manga.lms-wallpaper header#header.navbar-fixed-top {
     -webkit-backdrop-filter: var(--glass-filter);
             backdrop-filter: var(--glass-filter);
 }
+/* Menus that drop from the nav bar (the account menu above all). The bar's
+   own backdrop-filter makes it the backdrop root for everything inside it,
+   so a dropdown's blur only ever sees the bar, never the page under the
+   menu. At glass strength the page then showed through sharp, right behind
+   the menu's text. Without a blur any see-through amount leaves the page
+   ghosting behind the rows, so these are solid and skip the blur. */
+html.lms-manga.lms-wallpaper :is(.main-header, header#header) .dropdown-menu {
+    background: var(--lms-surface) !important;
+    -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+}
+
 html.lms-manga.lms-wallpaper .main-header .logo:hover {
     background: color-mix(in srgb, var(--lms-sidebar-hover) 85%, transparent) !important;
 }
