@@ -1729,3 +1729,166 @@ footer#footer {
     font-size: 12px !important;
     line-height: 25px !important;
 }
+
+/* ============================================================
+   STUDENT DASHBOARD  (.sd-*, December 2026)
+   ------------------------------------------------------------
+   The CMS dashboard was rebuilt as a grid of cards: a welcome hero,
+   Notifications, Attendance Summary (Chart.js + side panel), Quick Links
+   and Important Deadlines. Its styles live in an inline <style> inside the
+   page body, which loads after ours, so everything here is !important.
+   They also hard-code light colours (white cards, pastel tiles, navy text),
+   which left our dark-mode text light-on-white. Most of the page reads its
+   colours from the --sd-* properties, so those are pointed at our tokens
+   first; the rest are overridden one by one below.
+   js/cms-chart.js recolours the chart itself, which CSS cannot reach.
+   ============================================================ */
+
+.sd {
+    --sd-line: var(--lms-border) !important;
+    --sd-mute: var(--lms-text-muted) !important;
+    --sd-text: var(--lms-text) !important;
+    --sd-navy: var(--lms-text) !important;
+    --sd-accent: var(--lms-link) !important;
+    --sd-bg-soft: var(--lms-bg) !important;
+}
+
+/* ---------- Welcome hero ----------
+   Aspire's sage-to-blue gradient only matched its own Army skin. White text
+   sits on it, so it stays dark in both modes: header colour into a
+   toned-down primary (in dark mode the primary alone is too light for white). */
+.sd .sd-hero {
+    background: linear-gradient(135deg,
+        var(--lms-header-bg) 0%,
+        color-mix(in srgb, var(--lms-primary) 70%, var(--lms-header-bg)) 100%) !important;
+    border-radius: var(--lms-radius-lg) !important;
+    box-shadow: var(--lms-shadow-md) !important;
+}
+/* The global heading rule would paint the name in body text colour. */
+.sd .sd-hero h2 {
+    color: #fff !important;
+}
+
+/* ---------- Cards ---------- */
+.sd .sd-card {
+    background: var(--lms-surface) !important;
+    border-color: var(--lms-border) !important;
+    border-radius: var(--lms-radius-lg) !important;
+    box-shadow: var(--lms-shadow) !important;
+}
+
+/* Filled heads (Notifications, Attendance Summary) follow .panel-heading:
+   solid primary in light mode, a tint with an accent rail in dark mode. */
+.sd .sd-card-head-dark {
+    background: var(--lms-primary) !important;
+}
+.sd .sd-card-head-dark h3,
+.sd .sd-card-head-dark h3 .fas {
+    color: var(--lms-on-primary) !important;
+}
+html.lms-dark .sd .sd-card-head-dark {
+    background: var(--lms-tint) !important;
+    border-bottom: 1px solid var(--lms-border) !important;
+}
+html.lms-dark .sd .sd-card-head-dark h3 {
+    color: var(--lms-text) !important;
+    padding-left: 10px !important;
+    border-left: 3px solid var(--lms-primary) !important;
+}
+html.lms-dark .sd .sd-card-head-dark h3 .fas {
+    color: var(--lms-link) !important;
+}
+html.lms-dark .sd .sd-badge {
+    background: var(--lms-tint-strong) !important;
+    color: var(--lms-text) !important;
+}
+
+.sd .sd-semester-tag {
+    background: var(--lms-surface) !important;
+    color: var(--lms-text) !important;
+}
+html.lms-dark .sd .sd-semester-tag {
+    background: var(--lms-bg) !important;
+}
+
+/* ---------- Notifications ----------
+   The older dashboard drew .notification-container as a bordered card of its
+   own; here it is just the scrolling well under the card head. */
+html .sd .sd-card > .notification-container {
+    background: var(--lms-bg) !important;
+    border: none !important;
+    border-top: 1px solid var(--lms-border) !important;
+    border-radius: 0 !important;
+    animation: none !important;
+}
+.sd .sd-notice {
+    background: var(--lms-surface) !important;
+    border-color: var(--lms-border) !important;
+    box-shadow: var(--lms-shadow) !important;
+}
+.sd .sd-notice:nth-child(4n+1) { border-left-color: var(--lms-primary) !important; }
+.sd .sd-notice-heading .fas { color: var(--lms-link) !important; }
+.sd .sd-notice-body { color: var(--lms-text) !important; }
+
+/* ---------- Attendance side panel ---------- */
+.sd .sd-att-side {
+    background: color-mix(in srgb, var(--lms-surface) 50%, var(--lms-bg)) !important;
+    border-color: var(--lms-border) !important;
+}
+.sd .sd-kv-label { color: var(--lms-text) !important; }
+.sd .sd-kv-label .fas { color: var(--lms-text-muted) !important; }
+/* Inline #1e8e5a: under 4.5:1 on a dark surface. */
+.sd #sdPresentHours { color: var(--lms-success-text) !important; }
+.sd .sd-donut-track { stroke: var(--lms-border) !important; }
+/* Opaque, so it stays legible on glass over a bright wallpaper. */
+.sd .sd-tag {
+    background: color-mix(in srgb, var(--lms-primary) 12%, var(--lms-surface)) !important;
+    color: var(--lms-link) !important;
+    border-color: color-mix(in srgb, var(--lms-primary) 30%, var(--lms-surface)) !important;
+}
+.sd .sd-empty .fas { color: var(--lms-border) !important; }
+
+/* ---------- Quick links and deadlines ----------
+   Both are <a> tiles, so the global `a { color: var(--lms-link) }` turned
+   every label the link colour. They take body text instead. */
+.sd a.sd-link,
+.sd a.sd-link:hover,
+.sd a.sd-link:focus,
+.sd a.sd-deadline,
+.sd a.sd-deadline:hover,
+.sd a.sd-deadline:focus {
+    color: var(--lms-text) !important;
+}
+
+/* Dark mode: the pastel tiles become tints of the same hues over the
+   surface, with the icon colours lifted so they read on them. */
+html.lms-dark .sd .sd-links a.sd-link { --sd-hue: #5b9cf0; }
+html.lms-dark .sd .sd-links a.sd-link:nth-child(5n+2) { --sd-hue: #a58cf0; }
+html.lms-dark .sd .sd-links a.sd-link:nth-child(5n+3) { --sd-hue: #3fc184; }
+html.lms-dark .sd .sd-links a.sd-link:nth-child(5n+4) { --sd-hue: #f0a13c; }
+html.lms-dark .sd .sd-links a.sd-link:nth-child(5n+5) { --sd-hue: #3fbcd4; }
+html.lms-dark .sd .sd-links a.sd-link:nth-child(n) {
+    background: color-mix(in srgb, var(--sd-hue) 12%, var(--lms-surface)) !important;
+    border-color: color-mix(in srgb, var(--sd-hue) 25%, var(--lms-surface)) !important;
+}
+html.lms-dark .sd .sd-links a.sd-link:nth-child(n) .sd-link-icon {
+    background: color-mix(in srgb, var(--sd-hue) 24%, var(--lms-surface)) !important;
+    color: var(--sd-hue) !important;
+}
+
+html.lms-dark .sd .sd-due-bad  { --sd-hue: #f07b74; }
+html.lms-dark .sd .sd-due-warn { --sd-hue: #f0a13c; }
+html.lms-dark .sd .sd-due-ok   { --sd-hue: #3fc184; }
+html.lms-dark .sd .sd-due-info { --sd-hue: #5b9cf0; }
+html.lms-dark .sd .sd-deadline[class*="sd-due-"] {
+    background: color-mix(in srgb, var(--sd-hue) 12%, var(--lms-surface)) !important;
+    border-color: color-mix(in srgb, var(--sd-hue) 30%, var(--lms-surface)) !important;
+}
+html.lms-dark .sd .sd-deadline[class*="sd-due-"] .sd-deadline-icon {
+    background: var(--lms-surface) !important;
+    color: var(--sd-hue) !important;
+}
+html.lms-dark .sd .sd-deadline[class*="sd-due-"] .sd-deadline-pill {
+    background: color-mix(in srgb, var(--sd-hue) 22%, var(--lms-surface)) !important;
+    color: var(--sd-hue) !important;
+}

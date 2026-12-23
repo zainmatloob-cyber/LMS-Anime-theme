@@ -133,7 +133,9 @@ html.lms-manga .panel,
 html.lms-manga .info-box,
 html.lms-manga .small-box,
 html.lms-manga .card,
-html.lms-manga .well {
+html.lms-manga .well,
+html.lms-manga .sd .sd-card,
+html.lms-manga .sd .sd-hero {
     border: var(--manga-line) solid var(--manga-ink) !important;
     border-radius: var(--lms-radius) !important;
     box-shadow: var(--manga-drop) var(--manga-drop) 0 var(--manga-shadow) !important;
@@ -162,7 +164,8 @@ html.lms-manga aside#sideBar .panel {
    Bootstrap's clearfix already owns ::before/::after on these. */
 html.lms-manga .box-header,
 html.lms-manga .panel-heading,
-html.lms-manga .panel-default > .panel-heading {
+html.lms-manga .panel-default > .panel-heading,
+html.lms-manga .sd .sd-card-head-dark {
     background:
         linear-gradient(90deg, var(--lms-primary) 45%, rgba(var(--lms-primary-rgb), 0) 100%),
         radial-gradient(circle, var(--lms-on-primary) 1.1px, transparent 1.5px) 0 0 / 6px 6px,
@@ -177,17 +180,31 @@ html.lms-manga .box-header .box-title,
 html.lms-manga .box-header h3,
 html.lms-manga .box-header h4,
 html.lms-manga .box-header div,
-html.lms-manga .box-header span {
+html.lms-manga .box-header span,
+html.lms-manga .sd .sd-card-head-dark h3,
+html.lms-manga .sd .sd-card-head-dark h3 .fas {
     color: var(--lms-on-primary) !important;
 }
-html.lms-manga .box-header .box-title {
+html.lms-manga .box-header .box-title,
+html.lms-manga .sd .sd-card-head-dark h3 {
     padding-left: 0 !important;
     border-left: none !important;
+}
+/* The semester pill and count badge sit on that fill too. */
+html.lms-manga .sd .sd-card-head-dark .sd-badge {
+    background: rgba(0, 0, 0, .22) !important;
+    color: var(--lms-on-primary) !important;
+}
+html.lms-manga .sd .sd-card-head-dark .sd-semester-tag {
+    background: var(--lms-surface) !important;
+    color: var(--lms-text) !important;
+    border: 2px solid var(--manga-ink) !important;
 }
 
 html.lms-manga .box-header .box-title,
 html.lms-manga .box-header h3,
 html.lms-manga .box-header h4,
+html.lms-manga .sd .sd-card-head h3,
 html.lms-manga .panel-heading .panel-title,
 html.lms-manga .panel-title {
     font-family: var(--manga-display) !important;
@@ -543,6 +560,7 @@ html.lms-manga.lms-wallpaper {
 }
 
 html.lms-manga.lms-wallpaper :is(.box, .panel, .info-box, .small-box, .card, .well):not(:has(.modal, .form-popup, .open-button)),
+html.lms-manga.lms-wallpaper .sd .sd-card,
 html.lms-manga.lms-wallpaper .modal-content,
 html.lms-manga.lms-wallpaper .dropdown-menu,
 html.lms-manga.lms-wallpaper .popover,
@@ -584,7 +602,7 @@ html.lms-manga.lms-wallpaper #breadCrumb > .breadcrumb {
 }
 
 /* Everything inside a panel that paints its own solid surface. */
-html.lms-manga.lms-wallpaper :is(.box-body, .box-footer, .panel-body, .panel-footer, .table, .well, .notification-container),
+html.lms-manga.lms-wallpaper :is(.box-body, .box-footer, .panel-body, .panel-footer, .table, .well, .notification-container, .sd-att-side),
 html.lms-manga.lms-wallpaper .table > tbody > tr > td,
 html.lms-manga.lms-wallpaper .table > thead > tr > td {
     background-color: transparent !important;
